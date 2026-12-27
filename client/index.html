@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1634" />
+    <title>Yutown 1.0</title>
+    <link rel="icon" href="/icon.webp" />
+    <link rel="apple-touch-icon" href="/icon.webp" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/mobile.css" />
+    <link rel="stylesheet" href="/boutique.css" />
+    <link rel="stylesheet" href="/festival.css" />
+    <script type="importmap">
+      { "imports": { "three": "/three.module.js" } }
+    </script>
+    <link rel="modulepreload" href="/three.module.js" />
+    <link rel="modulepreload" href="/world.js" />
+    <link
+      rel="preload"
+      href="/pixelru.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script defer src="/lucide.js"></script>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <section id="loading" role="status">
+      <div class="snowboot">
+        <img src="/icon.webp" alt="" width="92" height="92" /><strong
+          >Yutown</strong
+        ><span>Зажигаем огни…</span><i></i>
+      </div>
+    </section>
+    <section id="login">
+      <div class="corner">
+        <button data-act="sound" title="Звук">
+          <i data-lucide="volume-x"></i></button
+        ><button data-act="settings" title="Настройки">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+      <div class="welcome">
+        <div class="mast">
+          <div class="logo" aria-label="Yutown">Yutown</div>
+          <div class="tag"><span></span>НОВОГОДНЯЯ НОЧЬ<span></span></div>
+        </div>
+        <h2>Выберите персонажа</h2>
+        <div id="profiles"></div>
+        <button class="gold play" data-act="play">
+          <i data-lucide="play" fill="currentColor"></i> Играть
+        </button>
+      </div>
+      <footer>
+        <span><b class="dot"></b> Локальный сервер</span><span>Yutown 1.0</span>
+      </footer>
+    </section>
+    <section id="hud" hidden></section>
+    <div id="labels"></div>
+    <section id="panel" hidden></section>
+    <section id="stars" hidden></section>
+    <div id="toast" role="status" hidden></div>
+    <script type="module">
+      import("./telegram.js")
+        .then((m) => m.prepare())
+        .then((ready) => (ready ? import("./main.js") : null))
+        .then(() => {
+          document.querySelector("#loading")?.remove();
+        })
+        .catch((error) => {
+          const loader = document.querySelector(".snowboot");
+          loader.querySelector("span").textContent =
+            "Не удалось открыть город. Проверьте подключение к игре и поддержку WebGL 2.";
+          loader.querySelector("i").remove();
+          const retry = document.createElement("button");
+          retry.textContent = "Повторить";
+          retry.onclick = () => location.reload();
+          loader.append(retry);
+          console.error(error);
+        });
+    </script>
+  </body>
+</html>
