@@ -2,6 +2,27 @@
 
 Игра: https://tggame.markol.fun/ · бот: @YutownGameBot
 
+## Всё напрямую на VPS, без Fedora
+
+Сначала загрузите из чата архив `Yutown-GitHub-Ready.zip` в `/root/Yutown-GitHub-Ready.zip` на VPS с помощью SFTP в SSH-клиенте. Затем выполните на VPS:
+
+```bash
+git clone https://github.com/MarkolDev/gamelogic-yutown.git
+cd gamelogic-yutown
+python3 import-release.py /root/Yutown-GitHub-Ready.zip --push
+sudo bash quick-install.sh
+```
+
+`--push` требует авторизации GitHub на VPS и доступа к `main`. Если прав GitHub на VPS нет, игру можно установить **без GitHub push**, используя уже загруженный ZIP:
+
+```bash
+git clone https://github.com/MarkolDev/gamelogic-yutown.git
+cd gamelogic-yutown
+sudo bash quick-install.sh /root/Yutown-GitHub-Ready.zip
+```
+
+Во втором варианте игра ставится, но недостающие исходники не публикуются в репозитории. Дальнейший `git clone` без ZIP начнёт работать только после успешного импорта в GitHub.
+
 ## Один раз: загрузить полную версию игры в GitHub
 
 В репозитории до импорта находятся только часть клиента и файлы подготовки. Чтобы обычный `git clone` содержал **весь** сервер и все ресурсы, на своём компьютере с архивом выполните:
