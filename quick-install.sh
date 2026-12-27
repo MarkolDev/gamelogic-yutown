@@ -15,7 +15,14 @@ if [[ $# -eq 1 ]]; then
   [[ -f "$ZIP" ]] || { echo "Archive not found: $ZIP" >&2; exit 1; }
   unzip -tqq "$ZIP" || { echo "Archive integrity check failed" >&2; exit 1; }
   unzip -q "$ZIP" -d "$TMP"
-  SRC="$TMP/Yutown"
+  if [[ -f "$TMP/package.json" ]]; then
+    SRC="$TMP"
+  elif [[ -f "$TMP/Yutown/package.json" ]]; then
+    SRC="$TMP/Yutown"
+  else
+    echo "ZIP must contain package.json at the root or inside Yutown/" >&2
+    exit 1
+  fi
 else
   SRC="$ROOT"
 fi
