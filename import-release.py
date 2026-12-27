@@ -30,9 +30,7 @@ def main():
             if entry.is_dir():
                 continue
             name = entry.filename
-            if not name.startswith("Yutown/"):
-                sys.exit(f"Unexpected archive path: {name}")
-            relative = name[len("Yutown/"):]
+            relative = name[len("Yutown/"):] if name.startswith("Yutown/") else name
             path = pathlib.PurePosixPath(relative)
             if not relative or path.is_absolute() or ".." in path.parts or "\\" in relative:
                 sys.exit(f"Unsafe archive path: {relative}")
